@@ -124,11 +124,11 @@ $('stats').replaceChildren(...S.map(([n,c],s)=>{const d=el('div',n);d.style.back
   const ims=await Promise.all([...files].slice(0,4).map(f=>new Promise(ok=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>ok(null);im.src=URL.createObjectURL(f)})));
   const a=ims.filter(Boolean);if(!a.length)return '';
   const c=document.createElement('canvas'),g=c.getContext('2d'),cols=a.length>1?2:1,rows=Math.ceil(a.length/cols);
-  let w=cols>1?800:500,d;
+  let w=cols>1?2000:1600,d;
   do{const s=w/cols;c.width=w;c.height=cols>1?s*rows:a[0].height*w/a[0].width;
   const h=c.height/rows;g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);
   a.forEach((im,i)=>{const k=Math.min(s/im.width,h/im.height),x=im.width*k,y=im.height*k;g.drawImage(im,(i%cols)*s+(s-x)/2,Math.floor(i/cols)*h+(h-y)/2,x,y)});
-  d=c.toDataURL('image/jpeg',.6);w*=.8}while(d.length>48000);
+  d=c.toDataURL('image/jpeg',.85);w*=.8}while(d.length>1500000);
   return d}
 function shrink(file){return new Promise(ok=>{if(!file)return ok('');const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const c=document.createElement('canvas');let w=Math.min(500,im.width),d;do{c.width=w;c.height=im.height*w/im.width;c.getContext('2d').drawImage(im,0,0,c.width,c.height);d=c.toDataURL('image/jpeg',.6);w*=.8}while(d.length>48000);ok(d)};im.onerror=()=>ok('');im.src=u})}
 function ring([x,y]){const s=el('span');s.style.cssText=`position:absolute;left:${x}%;top:${y}%;width:44px;height:44px;margin:-22px;border:4px solid #ff4d73;border-radius:50%;pointer-events:none`;return s}
