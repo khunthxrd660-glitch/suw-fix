@@ -182,21 +182,25 @@ help.onclick=()=>{alert('1. แตะอาคารบนแผนที่\n2.
 $('stats').before(help);
 // ฝนปรอยสีม่วงอ่อน
 if(season==='rain'){
-document.head.append(el('style','@keyframes rain{to{transform:translateY(115vh)}}'));
-for(let k=0;k<30;k++)box(document.body,'',`position:fixed;top:-20px;left:${Math.random()*99}%;width:2px;height:${9+Math.random()*8}px;border-radius:2px;background:#b9a3e3;opacity:.6;pointer-events:none;z-index:50;animation:rain ${1.6+Math.random()}s linear -${Math.random()*3}s infinite`);
+document.head.append(el('style','@keyframes rain{from{transform:rotate(22deg)}to{transform:rotate(22deg) translateY(135vh)}}'));
+for(let k=0;k<40;k++)box(document.body,'',`position:fixed;top:-30px;left:calc(${Math.random()} * (100% + 50vh));width:2px;height:${9+Math.random()*8}px;border-radius:2px;background:#b9a3e3;opacity:.6;pointer-events:none;z-index:50;animation:rain ${1.6+Math.random()}s linear -${Math.random()*3}s infinite`);
 }
-// พระอาทิตย์ยิ้มมุมขวาบน (กดทะลุได้)
+// พระอาทิตย์มุมซ้ายบน + ลำแสง (กดทะลุได้)
 if(season==='summer'){
-const sun=el('div');sun.style.cssText='position:absolute;top:6px;right:4px;pointer-events:none;z-index:40';
+document.head.append(el('style','@keyframes beam{0%,100%{opacity:.12}50%{opacity:.5}}'));
+const sky=el('div');sky.style.cssText='position:absolute;top:0;left:0;right:0;height:100vh;overflow:hidden;pointer-events:none;z-index:40';
+[10,21,32,43,54,65,77].forEach((a,k)=>box(sky,'',`position:absolute;left:50px;top:52px;width:${k%2?5:12}px;height:130vh;transform-origin:top center;transform:rotate(-${a}deg);background:linear-gradient(#a67be8,#cbb2f700 85%);animation:beam ${2+(k%3)*.7}s ease-in-out -${k*.4}s infinite`));
 const rays=[...Array(12)].map((_,k)=>`<path d="M0-32V-${k%2?39:45}" transform="rotate(${k*30})"/>`).join('');
 const stars=[[-39,-36],[40,-34],[38,37],[-40,34]].map(([x,y],k)=>`<path d="M0-7Q1-1 7 0Q1 1 0 7Q-1 1-7 0Q-1-1 0-7Z" transform="translate(${x} ${y})" fill="#b794f6"><animate attributeName="opacity" values="1;.1;1" dur="${1+k*.3}s" repeatCount="indefinite"/></path>`).join('');
+const sun=el('div');sun.style.cssText='position:absolute;top:6px;left:4px';
 sun.innerHTML=`<svg width="92" height="92" viewBox="-50 -50 100 100" style="filter:drop-shadow(0 0 7px #b794f6)">
 <g stroke="#a67be8" stroke-width="5" stroke-linecap="round">${rays}<animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="24s" repeatCount="indefinite"/></g>
 <circle r="26" fill="#d9c6ff" stroke="#8b5fd6" stroke-width="2.5"/>
-<path d="M-14-5q5-7 10 0M4-5q5-7 10 0" fill="none" stroke="#3f2b63" stroke-width="3" stroke-linecap="round"/>
-<path d="M-13 5Q0 25 13 5Z" fill="#3f2b63" stroke="#3f2b63" stroke-width="2" stroke-linejoin="round"/>
-<g fill="#f3a6dd"><circle cx="-18" cy="5" r="4"/><circle cx="18" cy="5" r="4"/></g>${stars}</svg>`;
-document.body.append(sun);
+<g fill="#3f2b63"><circle cx="-9" cy="-4" r="5"/><circle cx="9" cy="-4" r="5"/></g>
+<g fill="#fff"><circle cx="-7.5" cy="-6" r="1.8"/><circle cx="10.5" cy="-6" r="1.8"/></g>
+<path d="M-6 9q6 5 12 0" fill="none" stroke="#3f2b63" stroke-width="2.5" stroke-linecap="round"/>
+<g fill="#f3a6dd"><circle cx="-17" cy="6" r="3.5"/><circle cx="17" cy="6" r="3.5"/></g>${stars}</svg>`;
+sky.append(sun);document.body.append(sky);
 }
 </script>
 </body>
