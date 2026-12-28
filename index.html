@@ -173,10 +173,31 @@ draw();panel();load();setInterval(load,60000);
 document.head.append(el('style','@keyframes fall{to{transform:translateY(110vh)}}@keyframes fly{50%{transform:translateY(-6px)}}'));
 const flake=`url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 24 24" stroke="#9f7aea" stroke-width="1.8" stroke-linecap="round" fill="none"><path d="M0-10V10M-8.7-5L8.7 5M-8.7 5L8.7-5M-3-9L0-6L3-9M-3 9L0 6L3 9M-9.3-2L-5.2-3L-6.3-7M9.3 2L5.2 3L6.3 7M-9.3 2L-5.2 3L-6.3 7M9.3-2L5.2-3L6.3-7"/></svg>')}")`;
 document.head.append(el('style','@keyframes snow{to{transform:translateY(110vh) rotate(360deg)}}'));
-for(let k=0;k<28;k++){const s=10+Math.random()*14;box(document.body,'',`position:fixed;top:-28px;left:${Math.random()*96}%;width:${s}px;height:${s}px;background:${flake} center/contain no-repeat;opacity:.8;filter:hue-rotate(${k%2*-60}deg) brightness(${1+k%2*.8});pointer-events:none;z-index:50;animation:snow ${9+Math.random()*9}s linear -${Math.random()*18}s infinite`)}
+// ฤดู: เดือน 2-4 ร้อน, 5-9 ฝน, 10-1 หนาว
+const mo=new Date().getMonth()+1;
+const season=new URLSearchParams(location.search).get('season')||(mo>=2&&mo<=4?'summer':mo>=5&&mo<=9?'rain':'winter');
+if(season==='winter')for(let k=0;k<28;k++){const s=10+Math.random()*14;box(document.body,'',`position:fixed;top:-28px;left:${Math.random()*96}%;width:${s}px;height:${s}px;background:${flake} center/contain no-repeat;opacity:.8;filter:hue-rotate(${k%2*-60}deg) brightness(${1+k%2*.8});pointer-events:none;z-index:50;animation:snow ${9+Math.random()*9}s linear -${Math.random()*18}s infinite`)}
 const help=el('button','วิธีใช้','b');
 help.onclick=()=>{alert('1. แตะอาคารบนแผนที่\n2. กรอกข้อมูลให้ครบ\n3. แนบรูปและวงจุดที่พัง\n4. กดส่ง แล้วรอครูหรือสภายืนยัน');document.body.lastChild.querySelector('b').style.whiteSpace='pre-line'};
 $('stats').before(help);
+// ฝนปรอยสีม่วงอ่อน
+if(season==='rain'){
+document.head.append(el('style','@keyframes rain{to{transform:translateY(115vh)}}'));
+for(let k=0;k<30;k++)box(document.body,'',`position:fixed;top:-20px;left:${Math.random()*99}%;width:2px;height:${9+Math.random()*8}px;border-radius:2px;background:#b9a3e3;opacity:.6;pointer-events:none;z-index:50;animation:rain ${1.6+Math.random()}s linear -${Math.random()*3}s infinite`);
+}
+// พระอาทิตย์ยิ้มมุมขวาบน (กดทะลุได้)
+if(season==='summer'){
+const sun=el('div');sun.style.cssText='position:absolute;top:6px;right:4px;pointer-events:none;z-index:40';
+const rays=[...Array(12)].map((_,k)=>`<path d="M0-32V-${k%2?39:45}" transform="rotate(${k*30})"/>`).join('');
+const stars=[[-39,-36],[40,-34],[38,37],[-40,34]].map(([x,y],k)=>`<path d="M0-7Q1-1 7 0Q1 1 0 7Q-1 1-7 0Q-1-1 0-7Z" transform="translate(${x} ${y})" fill="#b794f6"><animate attributeName="opacity" values="1;.1;1" dur="${1+k*.3}s" repeatCount="indefinite"/></path>`).join('');
+sun.innerHTML=`<svg width="92" height="92" viewBox="-50 -50 100 100" style="filter:drop-shadow(0 0 7px #b794f6)">
+<g stroke="#a67be8" stroke-width="5" stroke-linecap="round">${rays}<animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="24s" repeatCount="indefinite"/></g>
+<circle r="26" fill="#d9c6ff" stroke="#8b5fd6" stroke-width="2.5"/>
+<path d="M-14-5q5-7 10 0M4-5q5-7 10 0" fill="none" stroke="#3f2b63" stroke-width="3" stroke-linecap="round"/>
+<path d="M-13 5Q0 25 13 5Z" fill="#3f2b63" stroke="#3f2b63" stroke-width="2" stroke-linejoin="round"/>
+<g fill="#f3a6dd"><circle cx="-18" cy="5" r="4"/><circle cx="18" cy="5" r="4"/></g>${stars}</svg>`;
+document.body.append(sun);
+}
 </script>
 </body>
 </html>
